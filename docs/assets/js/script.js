@@ -1,132 +1,95 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Dark mode functionality
+    // --- Dark mode ---
+    // The saved or system theme is applied by a small inline script in <head>
+    // before first paint; this keeps the toggle and its state in sync.
     const themeToggle = document.querySelector('.theme-toggle');
+    const root = document.documentElement;
     const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    // Load saved theme or use system preference
-    const currentTheme = localStorage.getItem('theme') || 
-                        (prefersDarkScheme.matches ? 'dark' : 'light');
-    
-    // Apply initial theme
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    updateThemeIcon(currentTheme);
-    
-    themeToggle.addEventListener('click', () => {
-        const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' 
-                        ? 'light' 
-                        : 'dark';
-        
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
-    });
-    
-    function updateThemeIcon(theme) {
-        const icon = themeToggle.querySelector('i');
-        icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+
+    function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSet(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
     }
 
-    // --- Smooth Scrolling for Nav Links (Fallback/Alternative) ---
-    // const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-    // navLinks.forEach(link => {
-    //     link.addEventListener('click', function(e) {
-    //         e.preventDefault();
-    //         const targetId = this.getAttribute('href');
-    //         const targetElement = document.querySelector(targetId);
-    //         if (targetElement) {
-    //             // Consider header height if fixed
-    //             const headerOffset = document.getElementById('main-header').offsetHeight;
-    //             const elementPosition = targetElement.getBoundingClientRect().top;
-    //             const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeToggle) themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    }
 
-    //             window.scrollTo({
-    //                 top: offsetPosition,
-    //                 behavior: 'smooth'
-    //             });
+    applyTheme(root.getAttribute('data-theme') || safeGet('theme') || (prefersDarkScheme.matches ? 'dark' : 'light'));
 
-    //             // Close mobile nav if open
-    //             const nav = document.querySelector('.nav-links');
-    //             if (nav.classList.contains('active')) {
-    //                 nav.classList.remove('active');
-    //             }
-    //         }
-    //     });
-    // });
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const newTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(newTheme);
+            safeSet('theme', newTheme);
+        });
+    }
 
-
-    // --- Header Background Change on Scroll ---
+    // --- Header border once the page has scrolled ---
     const header = document.getElementById('main-header');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) { // Adjust scroll distance threshold as needed
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    });
+    if (header) {
+        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
 
-    // --- Mobile Navigation Toggle ---
+    // --- Mobile navigation ---
     const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
     const navLinks = document.querySelector('.nav-links');
 
+    function setMenu(open) {
+        navLinks.classList.toggle('active', open);
+        mobileNavToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
     if (mobileNavToggle && navLinks) {
         mobileNavToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileNavToggle.setAttribute('aria-expanded', navLinks.classList.contains('active') ? 'true' : 'false');
-            // Optional: Change hamburger icon to 'X'
-            const icon = mobileNavToggle.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
+            setMenu(!navLinks.classList.contains('active'));
         });
 
-        // Close mobile menu when a link is clicked
+        // Close the menu when a link is chosen
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                    mobileNavToggle.setAttribute('aria-expanded', 'false');
-                     mobileNavToggle.querySelector('i').classList.remove('fa-times');
-                     mobileNavToggle.querySelector('i').classList.add('fa-bars');
-                }
-            });
+            link.addEventListener('click', () => setMenu(false));
+        });
+
+        // Escape closes the menu and returns focus to its button
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+                setMenu(false);
+                mobileNavToggle.focus();
+            }
         });
     }
 
+    // --- Current station: the section in view gets the heavier line and the lit nav link ---
+    const stations = Array.from(document.querySelectorAll('main > section[id]'));
+    const linkFor = (id) => document.querySelector('#primary-nav a[href="#' + id + '"]');
 
-    // --- Intersection Observer for Scroll Animations ---
-    // Only hide elements that are off-screen at load; anything already in view
-    // stays put. Skipped entirely when the visitor prefers reduced motion.
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setActive(id) {
+        stations.forEach(section => section.classList.toggle('is-active', section.id === id));
+        document.querySelectorAll('#primary-nav a').forEach(a => a.removeAttribute('aria-current'));
+        const link = linkFor(id);
+        if (link) link.setAttribute('aria-current', 'true');
+    }
 
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, observer) => {
+    if ('IntersectionObserver' in window && stations.length) {
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.remove('will-animate');
-                    observer.unobserve(entry.target); // Animate only once
-                }
+                if (entry.isIntersecting) setActive(entry.target.id);
             });
         }, {
-            root: null, // relative to the viewport
-            threshold: 0.1 // trigger when 10% of the element is visible
+            // A section counts as current when it crosses the middle band of the viewport
+            rootMargin: '-45% 0px -50% 0px',
+            threshold: 0
         });
-
-        document.querySelectorAll('.animate-on-scroll').forEach(element => {
-            const rect = element.getBoundingClientRect();
-            const inView = rect.top < window.innerHeight && rect.bottom > 0;
-            if (!inView) {
-                element.classList.add('will-animate');
-                observer.observe(element);
-            }
-        });
+        stations.forEach(section => observer.observe(section));
     }
 
-    // --- Update Footer Year ---
+    // --- Footer year ---
     const currentYearSpan = document.getElementById('current-year');
     if (currentYearSpan) {
         currentYearSpan.textContent = new Date().getFullYear();

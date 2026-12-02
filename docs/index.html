@@ -18,26 +18,43 @@
     <meta property="og:image:alt" content="Shailesh Pranav, AI Engineer - LLM agents, RAG and production ML">
     <meta name="twitter:card" content="summary_large_image">
 
+    <!-- Apply the saved or system theme before first paint, so dark mode never flashes light -->
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./assets/css/style.css">
     <!-- Favicon: SVG for modern browsers, ICO/PNG fallbacks for the rest (?v bumps the browser cache) -->
-    <link rel="icon" href="favicon.ico?v=2" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="favicon.ico?v=3" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 </head>
 <body>
+
+    <!-- Icons: one stroke weight, drawn inline so no icon font loads -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+            <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+            <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+            <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+            <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+            <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+            <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+            <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+            <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+        </defs>
+    </svg>
 
     <a href="#main" class="skip-link">Skip to content</a>
 
     <!-- Header & Navigation -->
     <header id="main-header">
-        <nav>
+        <nav aria-label="Primary">
             <div class="logo">
-                <a href="#hero">Shailesh Pranav</a>
+                <a href="#hero" aria-label="Shailesh Pranav, home"><img src="assets/favicon.svg" alt="" width="38" height="38"></a>
             </div>
             <ul class="nav-links" id="primary-nav">
                 <li><a href="#hero">Home</a></li>
@@ -47,37 +64,47 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li class="nav-cv-mobile"><a href="Shailesh_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></li>
+                <li class="nav-cv-mobile"><a href="Shailesh_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF, opens in a new tab)">Download CV</a></li>
             </ul>
-            <button class="theme-toggle" aria-label="Toggle dark mode">
-                <i class="fas fa-moon"></i>
+            <button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
             </button>
-            <a href="Shailesh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary cv-button">View CV</a>
+            <a href="Shailesh_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF, opens in a new tab)" class="btn btn-primary cv-button">Download CV</a>
             <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
-                <i class="fas fa-bars"></i>
+                <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+                <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
             </button>
         </nav>
     </header>
 
     <main id="main">
         <!-- Hero Section -->
-        <section id="hero" class="hero-section full-height">
-            <div class="hero-content animate-on-scroll fade-in">
-                <h1>Shailesh Pranav</h1>
-                <p class="hero-tagline">AI Engineer | LLM agents, RAG and production ML</p>
-                <p>I build LLM agents, RAG systems and ML pipelines that run in production. At WorldLink US I cut LLM inference latency 30% with TensorRT and scaled a pricing pipeline from ~15 to ~65 models.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-secondary">Explore My Work</a>
-                    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <section id="hero" class="station hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1>Shailesh Pranav</h1>
+                    <p class="hero-tagline">AI Engineer | LLM agents, RAG and production ML</p>
+                    <p>I build LLM agents, RAG systems and ML pipelines that run in production. At WorldLink US I cut LLM inference latency <b class="fig">30%</b> with TensorRT and scaled a pricing pipeline from <b class="fig">~15 to ~65</b> models.</p>
+                    <div class="hero-buttons">
+                        <a href="Shailesh_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF, opens in a new tab)" class="btn btn-light">Download CV</a>
+                        <a href="mailto:shaileshpranav.r@gmail.com" class="btn btn-outline">Email me</a>
+                    </div>
                 </div>
+                <!-- The three AI projects, as branch lines off one trunk -->
+                <nav class="branch-map" aria-label="AI projects">
+                    <span class="line-badge">AI &amp; LLM</span>
+                    <ol>
+                        <li class="branch"><span class="branch-bar"></span><a class="plate" href="#project-job-tracker"><span class="plate-title">Job Tracker</span><span class="plate-meta">2026</span></a></li>
+                        <li class="branch"><span class="branch-bar"></span><a class="plate" href="#project-daydream"><span class="plate-title">Daydream</span><span class="plate-meta">2026</span></a></li>
+                        <li class="branch"><span class="branch-bar"></span><a class="plate" href="#project-rag-chatbot"><span class="plate-title">Knowledge-graph RAG chatbot</span><span class="plate-meta">Personal project</span></a></li>
+                    </ol>
+                </nav>
             </div>
-             <a href="#about" class="scroll-down-link" aria-label="Scroll down">
-                <i class="fas fa-chevron-down"></i>
-            </a>
         </section>
 
         <!-- About Section -->
-        <section id="about" class="content-section">
+        <section id="about" class="station">
             <div class="container">
                 <h2>About Me</h2>
                 <p>Welcome! I'm Shailesh, a Software Engineer deeply passionate about harnessing the power of <strong>Generative AI and Machine Learning</strong> to create impactful, enterprise-grade solutions.</p>
@@ -87,192 +114,235 @@
         </section>
 
         <!-- Experience Section -->
-        <section id="experience" class="content-section bg-light">
+        <section id="experience" class="station">
             <div class="container">
-                <h2 class="animate-on-scroll fade-in">Professional Journey</h2>
+                <h2>Professional Journey</h2>
                 <!-- Single employer header; the three roles below all sit under it -->
-                <div class="employer-header animate-on-scroll fade-in">
-                    <h3><a href="https://worldlink-us.com" target="_blank" rel="noopener noreferrer">WorldLink US</a></h3>
+                <div class="employer-header">
+                    <h3 class="line-badge"><a href="https://worldlink-us.com" target="_blank" rel="noopener noreferrer" aria-label="WorldLink US (opens in a new tab)">WorldLink US</a></h3>
                     <span>Frisco, TX | Nov 2023 – Jul 2026 | three roles</span>
                 </div>
-                <div class="experience-timeline">
+                <ol class="stops">
                     <!-- WorldLink US: role 1 -->
-                    <div class="timeline-item animate-on-scroll fade-in-left">
-                        <div class="timeline-icon"><i class="fas fa-briefcase"></i></div>
-                        <div class="timeline-content">
+                    <li class="stop major">
+                        <div class="row-head">
                             <h3>GenAI / ML Engineer</h3>
                             <span class="role-focus">LLM agents, voice AI and model serving</span>
-                            <span class="company">WorldLink US | Nov 2023 – Jul 2026</span>
+                            <span class="company">Nov 2023 – Jul 2026</span>
+                            <span class="span-bar" style="--from: 0%; --len: 100%" aria-hidden="true"></span>
+                        </div>
+                        <div class="row-body">
                             <ul>
                                 <li>Built a multimodal (voice, video, text) agentic RAG assistant in LangGraph and LangChain, with real-time speech through Whisper, MeloTTS and Azure TTS.</li>
-                                <li>Cut LLM inference latency 30% and raised throughput 25% with TensorRT.</li>
-                                <li>Kept LLM and speech services at 99.9% uptime on Docker and Kubernetes.</li>
-                                <li>Cut deployment time 40% with Jenkins and GitHub Actions CI/CD.</li>
+                                <li>Cut LLM inference latency <b class="fig">30%</b> and raised throughput <b class="fig">25%</b> with TensorRT.</li>
+                                <li>Kept LLM and speech services at <b class="fig">99.9%</b> uptime on Docker and Kubernetes.</li>
+                                <li>Cut deployment time <b class="fig">40%</b> with Jenkins and GitHub Actions CI/CD.</li>
                                 <li>Scoped each agent's tool access with role-based access control and per-tool permissions.</li>
                             </ul>
                             <p class="tech-tags"><span>LangGraph</span> <span>LangChain</span> <span>Whisper</span> <span>MeloTTS</span> <span>Azure TTS</span> <span>TensorRT</span> <span>FastAPI</span> <span>Docker</span> <span>Kubernetes</span> <span>RAG</span></p>
                         </div>
-                    </div>
+                    </li>
                     <!-- WorldLink US: role 2 (merged from the two 2023 contract entries) -->
-                    <div class="timeline-item animate-on-scroll fade-in-right">
-                        <div class="timeline-icon"><i class="fas fa-code"></i></div>
-                        <div class="timeline-content">
+                    <li class="stop">
+                        <div class="row-head">
                             <h3>GenAI Software Engineer</h3>
                             <span class="role-focus">AI support assistant</span>
-                            <span class="company">WorldLink US | client: multi-brand consumer services platform | Mar 2024 – Dec 2024</span>
+                            <span class="company">client: multi-brand consumer services platform | Mar 2024 – Dec 2024</span>
+                            <span class="span-bar" style="--from: 12.1%; --len: 30.3%" aria-hidden="true"></span>
+                        </div>
+                        <div class="row-body">
                             <ul>
-                                <li>Cut support tickets 25–30% with an on-prem RAG chatbot on Milvus serving 1,000+ queries a day.</li>
-                                <li>Secured 100,000+ documents behind a FastAPI backend with RBAC, JWT and PostgreSQL row-level security.</li>
-                                <li>Saved 20+ hours of manual work a week by automating document workflows; tuned chunking and embeddings.</li>
+                                <li>Cut support tickets <b class="fig">25–30%</b> with an on-prem RAG chatbot on Milvus serving <b class="fig">1,000+</b> queries a day.</li>
+                                <li>Secured <b class="fig">100,000+</b> documents behind a FastAPI backend with RBAC, JWT and PostgreSQL row-level security.</li>
+                                <li>Saved <b class="fig">20+ hours</b> of manual work a week by automating document workflows; tuned chunking and embeddings.</li>
                                 <li>Deployed on the client's own servers as part of a WorldLink team working with the client's engineers.</li>
                             </ul>
                             <p class="tech-tags"><span>FastAPI</span> <span>PostgreSQL</span> <span>Redis</span> <span>Milvus</span> <span>JWT</span> <span>RBAC</span> <span>Docker</span> <span>RAG</span></p>
                         </div>
-                    </div>
+                    </li>
                     <!-- WorldLink US: role 3 -->
-                    <div class="timeline-item animate-on-scroll fade-in-left">
-                        <div class="timeline-icon"><i class="fas fa-tractor"></i></div>
-                        <div class="timeline-content">
+                    <li class="stop major">
+                        <div class="row-head">
                             <h3>Data Engineer</h3>
                             <span class="role-focus">ML pricing pipelines</span>
-                            <span class="company">WorldLink US | client: global agricultural equipment manufacturer | Mar 2025 – Jul 2026</span>
+                            <span class="company">client: global agricultural equipment manufacturer | Mar 2025 – Jul 2026</span>
+                            <span class="span-bar" style="--from: 48.5%; --len: 51.5%" aria-hidden="true"></span>
+                        </div>
+                        <div class="row-body">
                             <ul>
-                                <li>Scaled price-prediction pipelines from ~15 to ~65 regression models with weekly batch inference, drift detection, and promotion only when a challenger beat the incumbent's MAPE.</li>
-                                <li>Helped the client save at least $2M in a fiscal year (client-verified) with PySpark outlier and data-quality checks and Databricks preprocessing.</li>
+                                <li>Scaled price-prediction pipelines from <b class="fig">~15 to ~65</b> regression models with weekly batch inference, drift detection, and promotion only when a challenger beat the incumbent's MAPE.</li>
+                                <li>Helped the client save at least <b class="fig">$2M</b> in a fiscal year (client-verified) with PySpark outlier and data-quality checks and Databricks preprocessing.</li>
                                 <li>Chose quadratic regression over boosted trees so pricing stayed explainable, after benchmarking Ray Tune against Optuna on 3 models.</li>
                                 <li>Unified six segment models behind one FastAPI router over Databricks serving endpoints (MVP).</li>
                                 <li>Worked with the client's data scientists to refine feature inputs.</li>
                             </ul>
                             <p class="tech-tags"><span>PySpark</span> <span>Databricks</span> <span>MLOps</span> <span>Drift Detection</span> <span>FastAPI</span></p>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                </ol>
 
-                <!-- Earlier role, kept apart from the WorldLink timeline -->
-                <div class="employer-header earlier-header animate-on-scroll fade-in">
-                    <h3>NYU Tandon School of Engineering</h3>
+                <!-- Earlier role, kept apart from the WorldLink line -->
+                <div class="employer-header earlier-header">
+                    <h3 class="line-badge">NYU Tandon School of Engineering</h3>
                     <span>Earlier role | Feb 2020 – May 2020</span>
                 </div>
-                <div class="earlier-role animate-on-scroll fade-in-up">
-                    <div class="timeline-content">
-                        <h3>Research Intern</h3>
-                        <ul>
-                            <li>Contributed to assistive technology research in the Mechatronics, Control and Robotics Lab.</li>
-                            <li>Designed & fabricated a robotic rehabilitation device.</li>
-                            <li>Developed embedded C++ & Python control software.</li>
-                            <li>Implemented real-time sensor processing & motor control.</li>
-                            <li>Created modular software components (40% dev time reduction).</li>
-                            <li>Built an automated testing framework for calibration.</li>
-                        </ul>
-                        <p class="tech-tags"><span>Embedded Systems</span> <span>C++</span> <span>Python</span> <span>SolidWorks</span> <span>Arduino</span> <span>Robotics</span></p>
-                    </div>
-                </div>
+                <ol class="stops">
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>Research Intern</h3>
+                        </div>
+                        <div class="row-body">
+                            <ul>
+                                <li>Contributed to assistive technology research in the Mechatronics, Control and Robotics Lab.</li>
+                                <li>Designed &amp; fabricated a robotic rehabilitation device.</li>
+                                <li>Developed embedded C++ &amp; Python control software.</li>
+                                <li>Implemented real-time sensor processing &amp; motor control.</li>
+                                <li>Created modular software components (<b class="fig">40%</b> dev time reduction).</li>
+                                <li>Built an automated testing framework for calibration.</li>
+                            </ul>
+                            <p class="tech-tags"><span>Embedded Systems</span> <span>C++</span> <span>Python</span> <span>SolidWorks</span> <span>Arduino</span> <span>Robotics</span></p>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="content-section">
+        <section id="projects" class="station">
             <div class="container">
-                 <h2 class="animate-on-scroll fade-in">Featured Projects</h2>
-                <h3 class="project-group">AI &amp; LLM</h3>
-                <div class="project-grid">
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>Job Tracker</h3>
-                        <p class="project-meta">2026</p>
-                        <p>LLM app that extracts job postings, tailors resumes and drafts application answers. It routes each task to Anthropic, OpenRouter or local Ollama models, with JSON-schema output.</p>
-                        <p class="tech-tags small"><span>TypeScript</span><span>Node</span><span>SQLite</span><span>Anthropic</span><span>OpenRouter</span><span>Ollama</span></p>
-                        <div class="project-links">
-                            <a href="https://github.com/shaileshpranav/Job-Tracker" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> Code</a>
+                <h2>Featured Projects</h2>
+                <h3 class="project-group"><span class="line-badge">AI &amp; LLM</span></h3>
+                <ol class="stops group-ai">
+                    <li class="stop major" id="project-job-tracker">
+                        <div class="row-head">
+                            <h3>Job Tracker</h3>
+                            <p class="project-meta">2026</p>
                         </div>
-                    </div>
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>Daydream</h3>
-                        <p class="project-meta">2026</p>
-                        <p>Native macOS app that runs text-to-image models on-device through Core ML and MLX, with a job queue, LoRAs, image-to-image and a local-LLM prompt enhancer.</p>
-                        <p class="tech-tags small"><span>Swift</span><span>Core ML</span><span>MLX</span><span>macOS</span></p>
-                        <div class="project-links">
-                            <a href="https://github.com/shaileshpranav/Daydream" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> Code</a>
+                        <div class="row-body">
+                            <p>LLM app that extracts job postings, tailors resumes and drafts application answers. It routes each task to Anthropic, OpenRouter or local Ollama models, with JSON-schema output.</p>
+                            <p class="tech-tags small"><span>TypeScript</span><span>Node</span><span>SQLite</span><span>Anthropic</span><span>OpenRouter</span><span>Ollama</span></p>
+                            <div class="project-links">
+                                <a href="https://github.com/shaileshpranav/Job-Tracker" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Job Tracker: code on GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>Knowledge-graph RAG chatbot</h3>
-                        <p class="project-meta">Personal project</p>
-                        <p>Built a retrieval-augmented chatbot with Mixtral/Llama 3, Neo4j and Milvus that answers data-driven user questions.</p>
-                        <p class="tech-tags small"><span>GenAI</span><span>Langchain</span><span>Neo4j</span><span>Milvus</span><span>Streamlit</span></p>
-                        <div class="project-links">
-
+                    </li>
+                    <li class="stop major" id="project-daydream">
+                        <div class="row-head">
+                            <h3>Daydream</h3>
+                            <p class="project-meta">2026</p>
                         </div>
-                    </div>
-                </div>
-                <h3 class="project-group">Robotics, vision &amp; other</h3>
-                <div class="project-grid">
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>Wall-E cleaning robot</h3>
-                        <p class="project-meta">UMD · 2022</p>
-                        <p>C++ ROS2 robot in Gazebo that maps an unknown building with SLAM, then visits each room to detect and pick up trash. Built test-first in a team of 3, with CI.</p>
-                        <p class="tech-tags small"><span>C++</span><span>ROS2</span><span>Gazebo</span><span>SLAM</span></p>
-                        <div class="project-links">
-                            <a href="https://github.com/shaileshpranav/Wall-E" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> Code</a>
+                        <div class="row-body">
+                            <p>Native macOS app that runs text-to-image models on-device through Core ML and MLX, with a job queue, LoRAs, image-to-image and a local-LLM prompt enhancer.</p>
+                            <p class="tech-tags small"><span>Swift</span><span>Core ML</span><span>MLX</span><span>macOS</span></p>
+                            <div class="project-links">
+                                <a href="https://github.com/shaileshpranav/Daydream" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Daydream: code on GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>Human detection and tracking</h3>
-                        <p class="project-meta">UMD · 2022</p>
-                        <p>C++ module using YOLO and DeepSORT that tracks people in video and reports their (x, y, z) position in the robot's frame.</p>
-                        <p class="tech-tags small"><span>Computer Vision</span><span>C++</span><span>YOLO</span><span>DeepSORT</span><span>Robotics</span></p>
-                        <div class="project-links">
-                            <a href="https://github.com/shaileshpranav/Human_avoidance" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://github.com/shaileshpranav/Human_avoidance/blob/main/output/Result.gif" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fas fa-image"></i> Result</a>
+                    </li>
+                    <li class="stop major" id="project-rag-chatbot">
+                        <div class="row-head">
+                            <h3>Knowledge-graph RAG chatbot</h3>
+                            <p class="project-meta">Personal project</p>
                         </div>
-                    </div>
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>Self-Driving Trajectory Generation</h3>
-                        <p class="project-meta">UMD · 2022</p>
-                        <p>Implemented a Vision Transformer-based planner for dynamic driving scenarios, improving trajectory prediction accuracy using the Lyft Level5 dataset.</p>
-                        <p class="tech-tags small"><span>Vision Transformer</span><span>PyTorch</span><span>Simulation</span><span>Python</span></p>
-                        <div class="project-links">
-                            <a href="https://github.com/shaileshpranav/ENPM-690" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://youtu.be/pSfD7ANvFa8" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fas fa-video"></i> Demo</a>
+                        <div class="row-body">
+                            <p>Built a retrieval-augmented chatbot with Mixtral/Llama 3, Neo4j and Milvus that answers data-driven user questions.</p>
+                            <p class="tech-tags small"><span>GenAI</span><span>Langchain</span><span>Neo4j</span><span>Milvus</span><span>Streamlit</span></p>
                         </div>
-                    </div>
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>Urban Search & Rescue Sim</h3>
-                        <p class="project-meta">UMD · 2021</p>
-                        <p>Designed a two-robot simulation to map victim locations and coordinate rescue actions, demonstrating effective multi-agent search and path planning in emergency scenarios.</p>
-                        <p class="tech-tags small"><span>Robotics Sim</span><span>Path Planning</span><span>Multi-agent</span></p>
-                        <div class="project-links">
-                            <a href="https://github.com/shaileshpranav/US-R-challenge.git" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> Code</a>
+                    </li>
+                </ol>
+                <h3 class="project-group"><span class="line-badge group-other-badge">Robotics, vision &amp; other</span></h3>
+                <ol class="stops group-other">
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>Wall-E cleaning robot</h3>
+                            <p class="project-meta">UMD · 2022</p>
                         </div>
-                    </div>
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>DFS Maze Solver Robot</h3>
-                        <p class="project-meta">UMD · 2021</p>
-                        <p>Created an autonomous maze-solving robot using Depth First Search, demonstrating reliable path planning and navigation in a micro mouse simulation.</p>
-                        <p class="tech-tags small"><span>Algorithms</span><span>DFS</span><span>C++</span><span>Simulation</span></p>
-                        <div class="project-links">
-                            <a href="https://github.com/shaileshpranav/MazeSolver-using-DFS.git" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> Code</a>
+                        <div class="row-body">
+                            <p>C++ ROS2 robot in Gazebo that maps an unknown building with SLAM, then visits each room to detect and pick up trash. Built test-first in a team of 3, with CI.</p>
+                            <p class="tech-tags small"><span>C++</span><span>ROS2</span><span>Gazebo</span><span>SLAM</span></p>
+                            <div class="project-links">
+                                <a href="https://github.com/shaileshpranav/Wall-E" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Wall-E cleaning robot: code on GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-card animate-on-scroll fade-in-up">
-                        <h3>Immersive VR Escape Room</h3>
-                        <p>Delivered an interactive Unity VR experience with hand tracking and multi-level puzzles, designed to improve engagement through polished 3D interaction and immersive storytelling.</p>
-                        <p class="tech-tags small"><span>Unity</span><span>C#</span><span>VR</span><span>3D Modeling</span></p>
-                        <div class="project-links">
-                            <a href="https://sites.google.com/view/escaperoomdod/home" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fas fa-globe"></i> Website</a>
-                            <a href="https://www.youtube.com/watch?v=1QTgZwuJqas&list=PL3ptHxXio6-gHdQEtkB0kHGlhEDvtEWqf&pp=gAQBiAQB" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fas fa-video"></i> Demo</a>
+                    </li>
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>Human detection and tracking</h3>
+                            <p class="project-meta">UMD · 2022</p>
                         </div>
-                    </div>
-                </div>
+                        <div class="row-body">
+                            <p>C++ module using YOLO and DeepSORT that tracks people in video and reports their (x, y, z) position in the robot's frame.</p>
+                            <p class="tech-tags small"><span>Computer Vision</span><span>C++</span><span>YOLO</span><span>DeepSORT</span><span>Robotics</span></p>
+                            <div class="project-links">
+                                <a href="https://github.com/shaileshpranav/Human_avoidance" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Human detection and tracking: code on GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                                <a href="https://github.com/shaileshpranav/Human_avoidance/blob/main/output/Result.gif" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Human detection and tracking: result image (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg> Result</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>Self-Driving Trajectory Generation</h3>
+                            <p class="project-meta">UMD · 2022</p>
+                        </div>
+                        <div class="row-body">
+                            <p>Implemented a Vision Transformer-based planner for dynamic driving scenarios, improving trajectory prediction accuracy using the Lyft Level5 dataset.</p>
+                            <p class="tech-tags small"><span>Vision Transformer</span><span>PyTorch</span><span>Simulation</span><span>Python</span></p>
+                            <div class="project-links">
+                                <a href="https://github.com/shaileshpranav/ENPM-690" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Self-Driving Trajectory Generation: code on GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                                <a href="https://youtu.be/pSfD7ANvFa8" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Self-Driving Trajectory Generation: demo video (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg> Demo</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>Urban Search &amp; Rescue Sim</h3>
+                            <p class="project-meta">UMD · 2021</p>
+                        </div>
+                        <div class="row-body">
+                            <p>Designed a two-robot simulation to map victim locations and coordinate rescue actions, demonstrating effective multi-agent search and path planning in emergency scenarios.</p>
+                            <p class="tech-tags small"><span>Robotics Sim</span><span>Path Planning</span><span>Multi-agent</span></p>
+                            <div class="project-links">
+                                <a href="https://github.com/shaileshpranav/US-R-challenge.git" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Urban Search &amp; Rescue Sim: code on GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>DFS Maze Solver Robot</h3>
+                            <p class="project-meta">UMD · 2021</p>
+                        </div>
+                        <div class="row-body">
+                            <p>Created an autonomous maze-solving robot using Depth First Search, demonstrating reliable path planning and navigation in a micro mouse simulation.</p>
+                            <p class="tech-tags small"><span>Algorithms</span><span>DFS</span><span>C++</span><span>Simulation</span></p>
+                            <div class="project-links">
+                                <a href="https://github.com/shaileshpranav/MazeSolver-using-DFS.git" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="DFS Maze Solver Robot: code on GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>Immersive VR Escape Room</h3>
+                        </div>
+                        <div class="row-body">
+                            <p>Delivered an interactive Unity VR experience with hand tracking and multi-level puzzles, designed to improve engagement through polished 3D interaction and immersive storytelling.</p>
+                            <p class="tech-tags small"><span>Unity</span><span>C#</span><span>VR</span><span>3D Modeling</span></p>
+                            <div class="project-links">
+                                <a href="https://sites.google.com/view/escaperoomdod/home" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Immersive VR Escape Room: website (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> Website</a>
+                                <a href="https://www.youtube.com/watch?v=1QTgZwuJqas&amp;list=PL3ptHxXio6-gHdQEtkB0kHGlhEDvtEWqf&amp;pp=gAQBiAQB" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="Immersive VR Escape Room: demo video (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg> Demo</a>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
         <!-- Skills Section -->
-        <section id="skills" class="content-section bg-light">
+        <section id="skills" class="station">
             <div class="container">
-                <h2 class="animate-on-scroll fade-in">Technical Expertise</h2>
+                <h2>Technical Expertise</h2>
                 <div class="skills-grid">
-                    <div class="skill-category animate-on-scroll fade-in-up">
-                        <h3><i class="fas fa-code"></i> Programming & Scripting</h3>
+                    <div class="skill-category">
+                        <h3>Programming &amp; Scripting</h3>
                         <ul>
                             <li>Python</li>
                             <li>C/C++</li>
@@ -282,8 +352,8 @@
                             <li>Swift</li>
                         </ul>
                     </div>
-                    <div class="skill-category animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
-                        <h3><i class="fas fa-brain"></i> AI / Machine Learning</h3>
+                    <div class="skill-category">
+                        <h3>AI / Machine Learning</h3>
                         <ul>
                             <li>TensorFlow, PyTorch, Keras</li>
                             <li>Langchain, LangGraph, Llama-Index</li>
@@ -295,89 +365,80 @@
                             <li>YOLO, DeepSORT</li>
                         </ul>
                     </div>
-                    <div class="skill-category animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                        <h3><i class="fas fa-database"></i> Databases & Vector Stores</h3>
-                         <ul>
+                    <div class="skill-category">
+                        <h3>Databases &amp; Vector Stores</h3>
+                        <ul>
                             <li>PostgreSQL, Redis</li>
                             <li>Neo4j (Graph DB)</li>
                             <li>Milvus, Qdrant, Chroma DB (Vector)</li>
                             <li>Databricks, PySpark</li>
                         </ul>
                     </div>
-                     <div class="skill-category animate-on-scroll fade-in-up" style="animation-delay: 0.3s;">
-                         <h3><i class="fas fa-server"></i> DevOps & Infrastructure</h3>
-                         <ul>
-                             <li>Docker, Kubernetes</li>
-                             <li>FastAPI</li>
-                             <li>Git, GitHub Actions, Jenkins</li>
-                             <li>AWS/Azure/GCP (Basics)</li>
-                         </ul>
+                    <div class="skill-category">
+                        <h3>DevOps &amp; Infrastructure</h3>
+                        <ul>
+                            <li>Docker, Kubernetes</li>
+                            <li>FastAPI</li>
+                            <li>Git, GitHub Actions, Jenkins</li>
+                            <li>AWS/Azure/GCP (Basics)</li>
+                        </ul>
                     </div>
-                     <div class="skill-category animate-on-scroll fade-in-up" style="animation-delay: 0.4s;">
-                        <h3><i class="fas fa-cogs"></i> Other</h3>
+                    <div class="skill-category">
+                        <h3>Other</h3>
                         <ul>
                             <li>Robotics (Simulation, Control)</li>
                             <li>ROS2, Gazebo, SLAM</li>
                             <li>Embedded Systems</li>
                             <li>Unity (VR/AR Dev)</li>
                             <li>Agile Methodologies</li>
-                         </ul>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Education Section -->
-        <section id="education" class="content-section">
+        <section id="education" class="station">
             <div class="container">
-                <h2 class="animate-on-scroll fade-in">Education</h2>
-                <div class="education-grid">
-                    <div class="education-item animate-on-scroll fade-in-up">
-                        <h3>University of Maryland</h3>
-                        <p class="degree">Master of Engineering: Robotics Engineering</p>
-                        <p class="year">May 2023</p>
-                    </div>
-                    <div class="education-item animate-on-scroll fade-in-up">
-                        <h3>PSG College of Technology</h3>
-                        <p class="degree">Bachelor of Engineering: Robotics and Automation Engineering</p>
-                        <p class="year">May 2020</p>
-                    </div>
-                </div>
+                <h2>Education</h2>
+                <ol class="stops">
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>University of Maryland</h3>
+                            <p class="year">May 2023</p>
+                        </div>
+                        <div class="row-body">
+                            <p class="degree">Master of Engineering: Robotics Engineering</p>
+                        </div>
+                    </li>
+                    <li class="stop">
+                        <div class="row-head">
+                            <h3>PSG College of Technology</h3>
+                            <p class="year">May 2020</p>
+                        </div>
+                        <div class="row-body">
+                            <p class="degree">Bachelor of Engineering: Robotics and Automation Engineering</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- Leadership Section -->
-        <!-- <section id="leadership" class="content-section">
+        <!-- Contact Section: the end of the line -->
+        <section id="contact" class="station contact-section band">
             <div class="container">
-                <h2 class="animate-on-scroll fade-in">Leadership Experience</h2>
-                <div class="leadership-grid">
-                    <div class="leadership-item animate-on-scroll fade-in-up">
-                        <h3>TIDES Conference</h3>
-                        <p class="date">September 2016</p>
-                        <p>Volunteered as an organizer for the TIDES Leadership Summit, conducted by the Confederation of Indian Industry (CII).</p>
-                    </div>
-                    <div class="leadership-item animate-on-scroll fade-in-up">
-                        <h3>ENEXT Conference</h3>
-                        <p class="date">April 2016</p>
-                        <p>Lead the development team at the E-NEXT Conference hosted by the Entrepreneurs Club of PSG College of Technology.</p>
-                    </div>
-                </div>
-            </div>
-        </section> -->
-
-        <!-- Contact Section -->
-        <section id="contact" class="content-section contact-section">
-            <div class="container animate-on-scroll fade-in">
                 <h2>Let's Connect!</h2>
                 <p>Interested in collaborating or discussing opportunities in AI, ML, or Software Engineering? I'd love to hear from you.</p>
                 <div class="contact-info">
-                    <p><i class="fas fa-envelope"></i> <a href="mailto:shaileshpranav.r@gmail.com">shaileshpranav.r@gmail.com</a></p>                </div>
+                    <p><a href="mailto:shaileshpranav.r@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> shaileshpranav.r@gmail.com</a></p>
+                </div>
                 <div class="contact-buttons">
-                    <a href="Shailesh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download CV</a>
+                    <a href="Shailesh_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF, opens in a new tab)" class="btn btn-light">Download CV</a>
+                    <a href="mailto:shaileshpranav.r@gmail.com" class="btn btn-outline">Email me</a>
                 </div>
                 <div class="social-links">
-                    <a href="https://www.linkedin.com/in/shailesh-pranav-r" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/shaileshpranav" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/shailesh-pranav-r" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                    <a href="https://github.com/shaileshpranav" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
                 </div>
             </div>
         </section>
@@ -387,8 +448,7 @@
     <footer id="main-footer">
         <div class="container">
             <p>© <span id="current-year"></span> Shailesh Pranav. All Rights Reserved.</p>
-            <!-- Optional: Add back-to-top link -->
-             <a href="#hero" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+            <a href="#hero" class="back-to-top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
         </div>
     </footer>
 
